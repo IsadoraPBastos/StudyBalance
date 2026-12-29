@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBalance | Previsão de estresse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/design.css') }}">
+</head>
+<body>
+    {% set perguntas = [
+        ('sono', 'Como você classifica a qualidade do seu sono?', ['Muito boa', 'Boa', 'Mediana', 'Ruim', 'Muito ruim']),
+        ('dordecabeca', 'Com que frequência você tem dor de cabeça na semana?', ['Raramente', 'Pouco frequente', 'Às vezes', 'Frequente', 'Muito frequente']),
+        ('performance', 'Como você avalia seu desempenho acadêmico?', ['Muito bom', 'Bom', 'Mediano', 'Ruim', 'Muito ruim']),
+        ('carga', 'Como você avalia sua carga horária de estudo?', ['Muito boa', 'Boa', 'Mediana', 'Ruim', 'Muito ruim']),
+        ('atividades', 'Com que frequência você faz atividades extracurriculares?', ['Todo dia', 'Quase todo dia', 'Às vezes', 'Poucos dias', 'Não pratico'])
+    ] %}
+
+    <header class="topo">
+        <span class="marca">Study<b>Balance</b></span>
+    </header>
+
+    <main class="pagina">
+        <aside class="sobre">
+            <h1>Qual é o seu nível de estresse?</h1>
+            <p class="destaque">Responda a cinco perguntas sobre sua rotina e veja a estimativa.</p>
+            <h2>Sobre o estresse</h2>
+            <p>O estresse é uma resposta natural do corpo a situações desafiadoras, mas, quando se torna crônico, pode afetar a saúde física e mental.</p>
+            <p>Entre as causas mais comuns estão a pressão no trabalho ou nos estudos, problemas financeiros e conflitos pessoais. Ele pode se manifestar como ansiedade, insônia e cansaço excessivo, e contribuir para problemas como hipertensão e doenças cardíacas.</p>
+        </aside>
+
+        <div class="coluna">
+            {% if result %}
+            <section id="resultado" class="cartao resultado nivel-{{ result }}" aria-live="polite">
+                <p class="rotulo">Seu resultado</p>
+                <h2>{{ nivel }}</h2>
+                <div class="medidor" role="img" aria-label="Nível {{ result }} de 5">
+                    {% for i in range(1, 6) %}<span class="{{ 'ativo' if i <= result }}"></span>{% endfor %}
+                </div>
+                <p>{{ msg }}</p>
+            </section>
+            {% endif %}
+
+            <form class="cartao" action="{{ url_for('previsao') }}#resultado" method="POST">
+                {% for nome, pergunta, opcoes in perguntas %}
+                <fieldset>
+                    <legend>{{ loop.index }}. {{ pergunta }}</legend>
+                    <div class="opcoes">
+                        {% for texto in opcoes %}
+                        <label>
+                            <input type="radio" name="{{ nome }}" value="{{ loop.index }}" required
+                                   {% if request.form.get(nome) == loop.index|string %}checked{% endif %}>
+                            <span><b>{{ loop.index }}</b>{{ texto }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+                {% endfor %}
+                <button type="submit">Ver meu resultado</button>
+            </form>
+
+            <p class="aviso">Este resultado é uma estimativa acadêmica e não substitui a avaliação de um profissional de saúde.</p>
+        </div>
+    </main>
+</body>
+</html>

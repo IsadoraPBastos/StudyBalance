@@ -1,0 +1,241 @@
+:root {
+  --fundo: #f5f6fa;
+  --branco: #ffffff;
+  --texto: #1c2233;
+  --suave: #5c6478;
+  --borda: #dfe2ec;
+  --primaria: #4f46e5;
+  --primaria-escura: #4038c2;
+  --primaria-clara: #eeedfd;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+.topo {
+  background: var(--branco);
+  border-bottom: 1px solid var(--borda);
+  padding: 16px max(20px, calc((100% - 1080px) / 2));
+}
+.marca {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.marca b {
+  color: var(--primaria);
+}
+
+.pagina {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.sobre h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.sobre h2 {
+  font-size: 1rem;
+  margin: 32px 0 8px;
+}
+.sobre p {
+  color: var(--suave);
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+.sobre .destaque {
+  color: var(--texto);
+  font-size: 1.05rem;
+}
+
+.coluna {
+  display: grid;
+  gap: 20px;
+}
+
+.cartao {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(28, 34, 51, 0.06);
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+  margin-bottom: 28px;
+}
+legend {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.opcoes label {
+  position: relative;
+  cursor: pointer;
+}
+.opcoes input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.opcoes span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 10px 4px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--suave);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.opcoes span b {
+  font-size: 1.1rem;
+  color: var(--texto);
+}
+.opcoes label:hover span {
+  border-color: var(--primaria);
+}
+.opcoes input:checked + span {
+  background: var(--primaria-clara);
+  border-color: var(--primaria);
+  color: var(--primaria-escura);
+}
+.opcoes input:checked + span b {
+  color: var(--primaria-escura);
+}
+.opcoes input:focus-visible + span {
+  outline: 3px solid var(--primaria);
+  outline-offset: 2px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primaria);
+  color: var(--branco);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--primaria-escura);
+}
+
+.resultado {
+  border-top: 6px solid var(--cor);
+  scroll-margin-top: 16px;
+}
+.resultado h2 {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+.rotulo {
+  color: var(--suave);
+  font-size: 0.85rem;
+}
+.medidor {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.medidor span {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--borda);
+}
+.medidor span.ativo {
+  background: var(--cor);
+}
+
+.nivel-1 {
+  --cor: #15803d;
+}
+.nivel-2 {
+  --cor: #65a30d;
+}
+.nivel-3 {
+  --cor: #d97706;
+}
+.nivel-4 {
+  --cor: #ea580c;
+}
+.nivel-5 {
+  --cor: #dc2626;
+}
+
+.aviso {
+  color: var(--suave);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .pagina {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cartao {
+    padding: 20px;
+  }
+  .sobre h1 {
+    font-size: 1.6rem;
+  }
+  .opcoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .opcoes span {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+}
