@@ -1,4 +1,4 @@
-# pip install joblib / pip install numpy / pip install pandas / pip install scikit-learn
+# python -m pip install flask numpy pandas scikit-learn
 
 from flask import Flask, render_template, request
 import numpy as np
@@ -12,7 +12,7 @@ def index():
     return render_template('index.html')
 
 
-@app.route('/previsao', methods=['GET', 'POST'])
+@app.route('/previsao', methods=['POST'])
 def previsao():
     dadosono = request.form['sono']
     dadodordecabeca = request.form['dordecabeca']
@@ -24,7 +24,7 @@ def previsao():
     
     arr = arr.astype(np.float64)
     
-    pred = model.predict([arr])
+    pred = int(model.predict([arr])[0])
 
     if pred == 1:
         nivel = "Estresse Baixo"
@@ -42,7 +42,7 @@ def previsao():
         nivel = "Estresse Muito Alto"
         msg = "O seu estresse está em níveis muito elevados. É essecial que você desenvolva atividades de lazer e de descanso, assim como diminua a carga horária de estudo, ou isso trará sérios problemas de saúde ao seu corpo e a sua mente. Se lembre que o equilíbrio entre trabalho e descanso é necessário."
     
-    return render_template('index.html', result=int(pred), msg=msg, nivel=nivel)
+    return render_template('index.html', result=pred, msg=msg, nivel=nivel)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()
