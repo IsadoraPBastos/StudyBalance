@@ -8,7 +8,7 @@
 
 ### 📌 Sobre o projeto
 
-O StudyBalance é um site que estima o nível de estresse de estudantes com aprendizado de máquina. A pessoa responde a cinco perguntas sobre sua rotina e recebe um nível de estresse com uma orientação.
+O StudyBalance é um projeto desenvolvido no ensino médio: Um site que estima o nível de estresse de estudantes com aprendizado de máquina. A pessoa responde a cinco perguntas sobre sua rotina e recebe um nível de estresse com uma orientação.
 
 > ⚠️ Projeto acadêmico. O resultado é uma estimativa e não substitui a avaliação de um profissional de saúde.
 
@@ -25,7 +25,7 @@ Python, Flask, scikit-learn, pandas, NumPy, HTML e CSS.
 
 ### 🌐 Acesse online
 
-🔗 **Site:** 
+🔗 **Site:** https://studybalance-zzbv.onrender.com
 
 ### 🚀 Como executar
 
@@ -45,7 +45,7 @@ Depois, abra http://localhost:5000.
 
 ### 📌 About the project
 
-StudyBalance is a website that estimates students' stress levels using machine learning. The user answers five questions about their routine and receives a stress level with some guidance. The interface is in Portuguese.
+StudyBalance is a high school project: A website that estimates students' stress levels using machine learning. The user answers five questions about their routine and receives a stress level with some guidance. The interface is in Portuguese.
 
 > ⚠️ Academic project. The result is an estimate and does not replace an assessment by a health professional.
 
@@ -60,9 +60,9 @@ StudyBalance is a website that estimates students' stress levels using machine l
 
 Python, Flask, scikit-learn, pandas, NumPy, HTML and CSS.
 
-### 🌐 Live demo
+### 🌐 Live demo 
 
-🔗 **Website:** 
+🔗 **Website:** https://studybalance-zzbv.onrender.com
 
 ### 🚀 Running locally
 
